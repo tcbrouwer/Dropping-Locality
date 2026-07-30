@@ -1,4 +1,4 @@
-# The Information-Gravity Universe: Dropping Locality for Quantum-Geometric Realism"
+# The Information-Gravity Universe: Dropping Locality for Quantum-Geometric Realism
 
 Since the 2022 Nobel Prize in Physics, it has been experimentally undeniable that our universe cannot simultaneously possess both locality and realism. 
 
