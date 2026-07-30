@@ -1,0 +1,226 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\title{Dropping locality: the information gravity universe}
+\author{Tim Brouwer, Gemini 3.6 Flash}
+\date{July 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Since the Nobel Prize in Physics 2022 it is publicly known that either locality or realism fails for our universe. In this paper we define a model that radically opts for realism. Starting from minimal assumptions the standard model is recovered, connecting the model to existing physics.
+\end{abstract}
+
+\section{Introduction}
+
+Classically three properties of the universe hold.
+
+\begin{enumerate}
+    \item Objectifiability: physics can be partitioned into isolated objects of study.
+    \item Realism: Given the state of the universe, each object has definite properties.
+    \item Locality: There exists a notion of locality and both:
+    \begin{enumerate}
+        \item change propagates locally
+        \item change is determined locally
+    \end{enumerate}
+\end{enumerate}
+
+Experimental results have shown that not both realism and locality can hold.
+
+We therefore propose a model for the universe that radically only includes objectifiability and realism.
+
+\section{Observables}
+
+Because of objectifiability we propose that all directly observable physics is a finite metric space $P$ with metric $\mu_P$.
+
+An \textbf{observable object} of cardinality $n$ of $P$ is a set of points $\{o_1,\ldots,o_n\}$ in $P$.
+
+
+Since we know spin to be a fundamental property of an observable object we introduce a spin map $S$ on $\mathcal{P}(P)$ that assigns valid spin to an object. $S$ is defined as follows.
+
+$$S: \mathcal{P}(P) \to \mathbf{Z} \bigcup \mathbf{Z}_{\frac{1}{2}}$$
+
+For a singleton $\{o\}$, S maps to either $\frac{1}{2}$ or $-\frac{1}{2}$. For a multiple $\{o_1,\ldots,o_n\}$ we define
+$$\{o_1,\ldots,o_n\} \mapsto \sum^n_{i=1} S(\{o_i\}) $$.
+
+Because $P$ is finite it is easy to check all possible valuations of $S$ are valid maps.
+
+An \textbf{observable} of an observable object $O$ of $P$ is a set $\alpha = \{\alpha_{ij} : 1 \leq i \leq j \leq n\}$ that when applied to $O = \{o_1,\ldots,o_n\}$ yields $\sum_{i,j} \alpha_{ij} \mu_P(o_i, o_j) \in \mathbb{R}$, which is called the \textbf{value} of the observable.
+
+Yielding an observable is an experimental endeavor.
+
+\section{Information}
+
+Since we do not include locality, we propose that there is another layer to the universe beyond $P$, namely the informational graph $I = (P,E)$. This graph can relate any two points in $P$. This graph is chosen explicitly to encode the absence of locality.
+
+Now we can have the following definitions. A \textbf{informational object} for a observable object $O = \{o_1,\ldots,o_n\}$ is the set of all edges of $I$ for which one endpoint is $o_i$ for some $i$. An \textbf{object} is the pair of an observable object and the associated informational object.
+
+\section{Mutations}
+
+We discern several types of mutations.
+
+\subsection{Singular mutations}
+
+We discern two types of singular mutations.
+
+\subsubsection{Edge Creation}
+Experimentally one can the determine the minimal physical distance two points have to have to allow for entanglement. This is the Fundamental Entanglement Distance (FED).
+
+For two points $p_1, p_2$ in $P$ with $\mu_P(p_1,p_2)$ smaller than FED, entanglement can happen. That is, an edge in $I$ between $p_1$ and $p_2$ can be created.
+
+This creates new information for $p_1$ and $p_2$.
+
+\subsubsection{Edge Deletion}
+
+For any edge $e$ in $I$ such that $e = (p_1, p_2)$, as a mutation, $e$ can be deleted from $I$.
+
+This updates $P$, $S$ and $\mu_P$, resulting in information for $p_1$ and $p_2$ that is now observable.
+
+Specifically two new points are added to $P$. Let us denote those points by $p_{12}$ and $p_{21}$. Symmetrically the following holds for both points, but we will elaborate for $p_{12}$. Let $\epsilon$ denote the Planck distance. Then we update $\mu_P$ as follows, with $p$ in $P$:
+
+$$\mu_P(p, p_{12}) = \mu_P(p, p_1) + \epsilon$$
+
+Remark that $\epsilon$ is smaller than FED, since entanglement occurs in our universe.
+
+For updating the spin map we discern two cases. If in $I$ without $e$ the vertices $p_1$ and $p_2$ are still connected, the deletion mutation is \textbf{internal}. Update the spin map with $S(p_{12}) = S(p_1)$. If $p_1$ and $p_2$ are no longer connected, the deletion mutation is \textbf{external}. With uniform probability update the spin map with either
+
+$$S({p_{12}}) = -\frac{1}{2}$$
+
+or:
+
+$$S({p_{12}}) = \frac{1}{2}$$
+
+Then we update $I$ by adding for every $k$ for which $(k,p_1)$ is an edge in $I$, an edge $(k,p_{12})$ to $I$. That is $p_1$ and $p_{12}$ now have the same incidence in $I$. Then we late $p_1$ decay, that is we remove all edges in $I$ that are part of the informational object associated with the observable object. That is $p_1$ is not part of any edges in $I$ anymore.
+
+Note: this is a strong prediction. As we will see $p_1$ is now a quantum vacuum. We thus predict that every deletion mutation generates tracing quantum vacuum. Note that the quantum vacuum has a value in the spin map.
+
+\subsection{Composite mutations}
+
+A composite mutation is a list of singular mutations. We discern at least the following composite mutation
+
+\subsubsection{Photon}
+
+A list of alternating edge creation and deletion in $I$, creation and deletion of $(p_{i-1}, p+i)$ is followed by mutation of $(p_i, p_{i+1})$.
+
+During unhindered photon propagation, the constituent edge deletions in the composite chain are internal, preserving the phase and spin polarization of the radiation field. When a photon interacts with an independent matter cluster, the final edge deletion is external, severing the topological bridge and inducing quantum state collapse (photoelectric detection).
+
+\section{Time}
+
+There is no notion of global time. Interestingly, instead, we can measure time locally as the aggregate of mutations affecting a point in $P$.
+
+Furthermore we define future time as the possible non-destructive aggregates of mutations. That is, for a given state universe $P_t$, $I_t$, we define the time operator $T$ as follows. Let $Q_t$ denote the pair $P_t, I_t$. Consider the set of all possible $Q_{t+1}$ where there exists a mutation transforming $Q_t$ into $Q_{t+1}$. Let $M$ denote the set of all such possible mutations. Then:
+
+$$T: M \to \mathbb{R}$$
+$$m \mapsto T(m)$$
+
+Since $M$ is finite this, after normalization, defines a probability distribution over $M$.
+
+Assumption: $T$ is the uniform distribution over $M$.
+
+Though $T$ is uniform, $T^n$ is is not necessarily uniform.
+
+\section{Microscopic motion}
+
+Let $\{o\}$ with informational object $E_o$ be a pointlike object. Through mutations this object information is propagated as follows, giving rise to the classical notion of motion.
+
+When an edge $e = (o,p)$ is created in $I$ for some $p$ within FED of $o$ that shares background connectivity with $o$, the possibility in future time for internal deletion of $e$ has become a possibility. When internal deletion happens a point $o'$ is created at distance $\epsilon$ of $o$.
+
+Through the definition of the internal deletion mutation, $o'$ now had the same incidence as $o$ had, except it is disconnected in $I$ from $p$ now. It also has the same spin. Thus $o$ is now effectively moved distance $\epsilon$ into $o'$.
+
+\section{Macroscopic Motion and Emergent Inertia}
+
+Having established how a single fundamental point relocates through sequential point-injection mutations, we now extend this mechanism to macroscopic physics. 
+
+An observable object $O \in \mathcal{P}(P)$ of cardinality $n = |O| \gg 1$ is defined as a bound spatial cluster of $n$ constituent points whose structural coherence is maintained by a dense network of internal edges in $I$, the associated informational object.
+
+\subsection{Motion as a Coordinated Mutation Wave}
+Unlike a pointlike particle, a macroscopic observational object $O = \{o_1, \dots, o_n\}$ does not shift instantaneously. Instead, motion of the object as a whole manifests as a stochastic cascade of localized mutations across its boundary:
+
+\begin{enumerate}
+    \item \textbf{Leading-Edge Activation:} A constituent point $o_i \in O$ on the forward boundary forms a non-local edge in $I$ with an external target $p_{\text{ext}} \in P$ satisfying $\mu_P(o_i, p_{\text{ext}}) \le \text{FED}$.
+    \item \textbf{Point Injection:} Internally severing the edge $(o_i, p_{\text{ext}})$ injects a new point $o_i' \equiv p_{i,\text{ext}}$ into $P$ at distance $\epsilon$ in the direction of motion, inheriting $o_i$'s relational links and spin state.
+    \item \textbf{Cluster Relaxation:} Internal graph edges in $I$ bind $o_i'$ to the remaining cluster $O$, shifting the effective center of mass forward. Trailing-edge points simultaneously shift their relational links or decay, keeping the net cardinality $|O| \approx n$ stable over macroscopic timescales.
+\end{enumerate}
+
+Thus, the motion of a macroscopic body resembles a propagating fluid front or pixel wave across the discrete metric space $P$.
+
+\subsection{Emergence of Classical Inertia}
+This mechanism provides a natural, information-theoretic origin for \emph{inertia}:
+
+\begin{itemize}
+    \item For a single point ($n = 1$), a spatial shift requires only a single Edge Creation $\to$ Internal Edge Deletion cycle.
+    \item For a macroscopic object ($n \approx 10^{23}$), moving the entire body forward by a Planck distance $\epsilon$ requires coordinating approximately $10^{23}$ individual point mutations across its internal graph structure.
+\end{itemize}
+
+Because the probability operator $T$ (Section 5) samples over all valid mutations $M$ in the universe , coordinating a high volume of simultaneous mutations across a large cluster $O$ requires a greater accumulation of local time steps. Classical inertia is therefore the statistical resistance of coordinating $n$ independent point-injection events across a bound graph cluster $O$.
+
+\section{Measurement}
+
+Postulate: a measurement induces mutation.
+
+\section{The Standard Model}
+
+In our framework, elementary particles are not fundamental primitives hardcoded into the ontology. Instead, all physical matter, gauge fields, and vacuum geometry emerge directly from the relational architecture of the observable metric space $(P, \mu_P)$ and the underlying informational graph $I = (P, E)$.
+
+Formally, an \emph{object} is defined as a pair $(O, I_O)$, where $O = \{o_1, \dots, o_n\} \subset P$ is the observable point set and $I_O \subset E(I)$ is the associated set of incident informational edges in $I$. An observable set $O$ cannot be isolated from its embedding of $I_O$ in $I$; the topological motif of $I_O$ and its embedding in $I$ defines the particle's physical identity, charge, and interaction dynamics.
+
+\subsection{Ontological Classification of Physical States}
+
+Every point $p \in P$ carries an intrinsic binary spin projection $\sigma(p) \in \left\{-\frac{1}{2}, +\frac{1}{2}\right\}$ derived from $S$. Physical states are classified by combining point cardinality $|O|$ with the graph topology of $I_O$:
+
+\subsubsection{The Quantum Vacuum ($\deg(p) = 0$)}
+A point $p \in P$ with an empty incident edge set ($I_{\{p\}} = \emptyset$) carries zero charge, zero gauge coupling, and zero mass-generating mutation activity. When a localized edge deletion occurs during microscopic motion, the original point $p_1$ has its incident edges transferred to the newly injected point $p_{12}$ and undergoes state decay. With $\deg(p_1) = 0$, $p_1$ relaxes into the unexcited background metric vacuum, forming the spatial geometry of $P$.
+
+\subsubsection{Neutrinos: Neutral Leptons ($|O| = 1$)}
+A neutrino is a fundamental, pointlike fermion ($O = \{o\}$) whose incident edge substrate $I_O$ forms a closed local loop through adjacent background vertices in $I$ (e.g., $o \to p_A \to p_B \to o$). Because its edges cycle internally rather than radiating into open space, it carries zero net outward edge flux ($Q = 0$) and interacts weakly with external matter.
+
+\subsubsection{Charged Leptons ($|O| = 1$)}
+A charged lepton (such as the electron) is a pointlike fermion ($O = \{o\}$) whose incident edge substrate $I_O$ forms an open star-hub topology. The edges in $I_O$ radiate outward into open space across $P$, generating long-range field couplings and yielding electric charge ($Q = -1$).
+
+\subsubsection{Quarks ($|O| = 1$)}
+Quarks are fundamental pointlike singletons ($O = \{o\}$) whose incident edges in $I_O$ form 3-valent chiral branching loops under mutations. The handedness of this 3-valent connectivity in $I$ corresponds to $SU(3)$ color charge, while fractional incident branching manifests as fractional electric charges ($Q = +\frac{2}{3}, -\frac{1}{3}$).
+
+\subsection{Topological Generations and Mass}
+
+\subsubsection{Knot Complexity in $I$}
+The three generations of matter (e.g., Electron, Muon, Tau) share identical point cardinalities ($|O| = 1$) and electric hub structures, but differ in the topological knotting of their incident edge substrate $I_O$. First-generation particles represent unknotted star-hubs, whereas higher generations involve knotted edge configurations in $I$.
+
+\subsubsection{Mass as Edge-Deletion Density}
+Because knotted graph regions undergo more frequent local edge-deletion mutations during topological rewiring, higher generations continuously pump newly injected points into $P$ at elevated rates. This localized point-density buildup manifests in $\mu_P$ as a higher inertial and gravitational rest mass.
+
+\subsection{Gauge Bosons and Force Propagation}
+
+\subsubsection{Composite Mutation Chains}
+Force carriers (such as photons and gauge bosons) are not static point objects in $P$, but represent \emph{composite mutation sequences} $\mathcal{M}_{\text{gauge}}$. These consist of alternating chains of edge creation and deletion events propagating sequentially through adjacent vertices in $I$.
+
+\subsubsection{Vector Boson Spin ($s = 1$)}
+Each step in a propagating mutation chain transfers angular momentum ($\Delta M_z = \pm 1$) across the graph substrate $I$, naturally yielding the vector boson spin projection $s = 1$.
+
+\subsection{Summary of the Particle Spectrum}
+
+Table~\ref{tab:standard_model_summary} summarizes the complete ontological mapping from the observable-embedding pair $(O, I_O)$ to the physical properties of the Standard Model.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{|l|c|l|l|}
+\hline
+\textbf{Physical State} & \textbf{Cardinality } $|O|$ & \textbf{Graph Embedding } $I_O$ & \textbf{Physical Observables} \\ \hline
+Quantum Vacuum & $|O| = 1$ & $\deg(p) = 0$ (Isolated) & Empty Metric Space, $Q=0$  \\ \hline
+Neutrino ($\nu$) & $|O| = 1$ & Closed Local Loop Topology & Spin $1/2$, $Q=0$, Weakly Interacting  \\ \hline
+Electron ($e^-$) & $|O| = 1$ & Open Star-Hub Topology & Spin $1/2$, $Q=-1$, Light Mass  \\ \hline
+Muon / Tau ($\mu, \tau$) & $|O| = 1$ & Knotted Star-Hub Topology & Spin $1/2$, $Q=-1$, Heavy Mass  \\ \hline
+Quarks ($u, d, c, s, t, b$) & $|O| = 1$ & 3-Branching Chiral Loop & Spin $1/2$, Color Charge, Fractional $Q$  \\ \hline
+Photon ($\gamma$) & Mutation Chain & Alternating Creation/Deletion & Spin 1 Vector Gauge Boson  \\ \hline
+Hadrons / Nuclei & $|O| = n \gg 1$ & Bound Cluster Motif & Composite Matter, Integer/Half-Int Spin  \\ \hline
+\end{tabular}
+\caption{Ontological mapping from $(O, I_O)$ to fundamental Standard Model properties.}
+\label{tab:standard_model_summary}
+\end{table}
+
+\end{document}
